@@ -153,7 +153,7 @@ lm.utils.copy( lm.controls.BrowserPopout.prototype, {
 
 		$( this._popoutWindow )
 			.on( 'load', lm.utils.fnBind( this._positionWindow, this ) )
-			.on( 'unload beforeunload', lm.utils.fnBind( this._onClose, this ) );
+			.on( 'pagehide beforeunload', lm.utils.fnBind( this._onClose, this ) );
 
 		/**
 		 * Polling the childwindow to find out if GoldenLayout has been initialised
