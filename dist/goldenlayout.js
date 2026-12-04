@@ -469,7 +469,7 @@ lm.LayoutManager = function( config, container ) {
 		$( 'body' ).css( 'visibility', 'hidden' );
 	}
 
-	$( window ).on( 'unload beforeunload', lm.utils.fnBind( this._onUnload, this) );
+	$( window ).on( 'pagehide beforeunload', lm.utils.fnBind( this._onUnload, this) );
 
 	this._typeToItem = {
 		'column': lm.utils.fnBind( lm.items.RowOrColumn, this, [ true ] ),
@@ -1714,7 +1714,7 @@ lm.utils.copy( lm.controls.BrowserPopout.prototype, {
 
 		$( this._popoutWindow )
 			.on( 'load', lm.utils.fnBind( this._positionWindow, this ) )
-			.on( 'unload beforeunload', lm.utils.fnBind( this._onClose, this ) );
+			.on( 'pagehide beforeunload', lm.utils.fnBind( this._onClose, this ) );
 
 		/**
 		 * Polling the childwindow to find out if GoldenLayout has been initialised

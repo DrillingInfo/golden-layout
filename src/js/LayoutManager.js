@@ -46,7 +46,7 @@ lm.LayoutManager = function( config, container ) {
 		$( 'body' ).css( 'visibility', 'hidden' );
 	}
 
-	$( window ).on( 'unload beforeunload', lm.utils.fnBind( this._onUnload, this) );
+	$( window ).on( 'pagehide beforeunload', lm.utils.fnBind( this._onUnload, this) );
 
 	this._typeToItem = {
 		'column': lm.utils.fnBind( lm.items.RowOrColumn, this, [ true ] ),
